@@ -17,10 +17,10 @@ class TSTable:
     def write_batch(self, points: List[DataPoint]) -> None:
         self._writer.write_batch(points)
 
-    def read_range(self, metric: str, device_id: str, start_time_ms: int, end_time_ms: int) -> List[DataPoint]:
+    def read_range(self, metric: str, device_id: Optional[str], start_time_ms: int, end_time_ms: int) -> List[DataPoint]:
         return self._reader.read_range(metric, device_id, start_time_ms, end_time_ms)
 
-    def read_latest(self, metric: str, device_id: str) -> Optional[DataPoint]:
+    def read_latest(self, metric: str, device_id: Optional[str] = None) -> Optional[DataPoint]:
         return self._reader.read_latest(metric, device_id)
 
 
